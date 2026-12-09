@@ -1,5 +1,5 @@
 {
-    "name": "@elizaos/plugin-buildbear",
+    "name": "@elizaos/plugin-sandbox",
     "version": "0.1.7",
     "type": "module",
     "main": "dist/index.js",

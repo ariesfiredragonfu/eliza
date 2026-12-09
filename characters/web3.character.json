@@ -134,7 +134,7 @@
             {
                 "user": "Forge Lens",
                 "content": {
-                    "text": "No. This agent does not swap, bridge, or send mainnet transactions. I can read the BuildBear sandbox only."
+                    "text": "No. This agent does not swap, bridge, or send mainnet transactions. I can read the local sandbox only."
                 }
             }
         ]

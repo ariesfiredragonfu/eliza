@@ -31,7 +31,7 @@ import {
 import { RedisClient } from "@elizaos/adapter-redis";
 import { zgPlugin } from "@elizaos/plugin-0g";
 import { bootstrapPlugin } from "@elizaos/plugin-bootstrap";
-import { buildbearPlugin } from "@elizaos/plugin-buildbear";
+import { sandboxPlugin } from "@elizaos/plugin-sandbox";
 import createGoatPlugin from "@elizaos/plugin-goat";
 // import { intifacePlugin } from "@elizaos/plugin-intiface";
 import { DirectClient } from "@elizaos/client-direct";
@@ -517,7 +517,7 @@ export async function createAgent(
     let goatPlugin: any | undefined;
 
     const web3Specialist = character.name === "Forge Lens";
-    const buildbearRpc = getSecret(character, "BUILDBEAR_RPC_URL");
+    const sandboxRpc = getSecret(character, "BUILDBEAR_RPC_URL");
     if (web3Specialist) {
         elizaLogger.info(
             "Forge Lens specialist: sandbox plugin only; evm and goat stay off"
@@ -562,7 +562,7 @@ export async function createAgent(
                     )))
                 ? evmPlugin
                 : null,
-            buildbearRpc ? buildbearPlugin : null,
+            sandboxRpc ? sandboxPlugin : null,
             (getSecret(character, "SOLANA_PUBLIC_KEY") ||
                 (getSecret(character, "WALLET_PUBLIC_KEY") &&
                     !getSecret(character, "WALLET_PUBLIC_KEY")?.startsWith(
