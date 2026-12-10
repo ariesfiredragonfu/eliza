@@ -103,12 +103,24 @@ describe("sandbox URL and address checks", () => {
         );
     });
 
-    it("rejects a faucet URL that is not https or not BuildBear", () => {
+    it("rejects a faucet URL that is not https, not BuildBear, and not local", () => {
         expect(() =>
             assertFaucetUrl("http://faucet.buildbear.io/sandbox")
         ).toThrow(/must use https/);
         expect(() => assertFaucetUrl("https://faucet.example/sandbox")).toThrow(
-            /BuildBear faucet or dashboard URL/
+            /local faucet\/dashboard URL/
+        );
+        expect(() => assertFaucetUrl("ftp://localhost:3000")).toThrow(
+            /must use http or https/
+        );
+    });
+
+    it("accepts a localhost faucet URL", () => {
+        expect(assertFaucetUrl("http://localhost:3000/faucet").hostname).toBe(
+            "localhost"
+        );
+        expect(assertFaucetUrl("http://127.0.0.1:8545").hostname).toBe(
+            "127.0.0.1"
         );
     });
 

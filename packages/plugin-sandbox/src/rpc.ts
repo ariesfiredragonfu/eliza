@@ -45,15 +45,19 @@ export function assertFaucetUrl(faucetUrl: string): URL {
     }
 
     const host = url.hostname;
+    const local = host === "localhost" || host === "127.0.0.1";
     const buildbear = host === "buildbear.io" || host.endsWith(".buildbear.io");
-    if (!buildbear) {
+    if (!local && !buildbear) {
         throw new Error(
-            "BUILDBEAR_FAUCET_URL must be a BuildBear faucet or dashboard URL"
+            "BUILDBEAR_FAUCET_URL must be a local faucet/dashboard URL (localhost or 127.0.0.1) or a BuildBear URL"
         );
     }
 
-    if (url.protocol !== "https:") {
+    if (buildbear && url.protocol !== "https:") {
         throw new Error("BuildBear faucet URL must use https");
+    }
+    if (local && url.protocol !== "http:" && url.protocol !== "https:") {
+        throw new Error("Local faucet URL must use http or https");
     }
 
     return url;
@@ -66,7 +70,7 @@ export function faucetInstructions(faucetUrl: string): {
     const url = assertFaucetUrl(faucetUrl).toString();
     return {
         url,
-        text: `Sandbox faucet: ${url}. Open that page in the BuildBear dashboard and request the drip yourself. This agent does not submit the drip.`,
+        text: `Sandbox faucet: ${url}. Open that page and request the drip yourself. This agent does not submit the drip.`,
     };
 }
 
