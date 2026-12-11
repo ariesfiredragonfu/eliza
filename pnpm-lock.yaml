@@ -156,9 +156,9 @@ importers:
       '@elizaos/plugin-bootstrap':
         specifier: workspace:*
         version: link:../packages/plugin-bootstrap
-      '@elizaos/plugin-buildbear':
+      '@elizaos/plugin-sandbox':
         specifier: workspace:*
-        version: link:../packages/plugin-buildbear
+        version: link:../packages/plugin-sandbox
       '@elizaos/plugin-coinbase':
         specifier: workspace:*
         version: link:../packages/plugin-coinbase
@@ -1074,7 +1074,7 @@ importers:
         specifier: 7.1.0
         version: 7.1.0
 
-  packages/plugin-buildbear:
+  packages/plugin-sandbox:
     dependencies:
       '@elizaos/core':
         specifier: workspace:*

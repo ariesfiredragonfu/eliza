@@ -26,8 +26,8 @@ export {
     viewCallData,
 } from "./rpc.ts";
 
-export const buildbearPlugin: Plugin = {
-    name: "buildbear",
+export const sandboxPlugin: Plugin = {
+    name: "sandbox",
     description:
         "Read-only local sandbox (localhost RPC) status, balance, faucet instructions, contract code, and view calls. The provider supplies chain id and latest block. No transfers, swaps, or bridges.",
     actions: [
@@ -43,4 +43,4 @@ export const buildbearPlugin: Plugin = {
     services: [],
 };
 
-export default buildbearPlugin;
+export default sandboxPlugin;

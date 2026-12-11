@@ -11,7 +11,7 @@ export const sandboxFaucetAction: Action = {
     name: "SANDBOX_FAUCET",
     similes: ["FAUCET_HELP", "GET_TEST_ETH", "SANDBOX_DRIP"],
     description:
-        "Tell a person the BuildBear sandbox faucet URL and that they request the drip in the dashboard. Does not call the faucet or send a transaction.",
+        "Tell a person the sandbox faucet URL and that they request the drip on that page. Does not call the faucet or send a transaction.",
     validate: async (runtime: IAgentRuntime, message: Memory) => {
         const faucetUrl = runtime.getSetting("BUILDBEAR_FAUCET_URL");
         const text = message?.content?.text;
